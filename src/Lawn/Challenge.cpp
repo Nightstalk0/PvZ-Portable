@@ -144,10 +144,10 @@ void Challenge::InitLevel()
 	{
 		mBoard->mSeedBank->AddSeed(SEED_POTATOMINE);
 		mBoard->mSeedBank->AddSeed(SEED_TALLNUT);
-		mBoard->mSeedBank->AddSeed(SEED_MELONPULT);
+		mBoard->mSeedBank->AddSeed(SEED_WINTERMELON);
 		mBoard->mSeedBank->AddSeed(SEED_MAGNETSHROOM);
 		mBoard->mSeedBank->AddSeed(SEED_INSTANT_COFFEE);
-		mBoard->mSeedBank->AddSeed(SEED_MELONPULT);
+		mBoard->mSeedBank->AddSeed(SEED_WINTERMELON);
 		mConveyorBeltCounter = 1000;
 	}
 	if (mApp->mGameMode == GAMEMODE_CHALLENGE_INVISIGHOUL)
@@ -1487,7 +1487,7 @@ void Challenge::UpdateConveyorBelt()
 		aSeedPickCount = 6;
 		aSeedPickArray[0].mItem = SEED_FLOWERPOT;
 		aSeedPickArray[0].mWeight = 55;
-		aSeedPickArray[1].mItem = SEED_MELONPULT;
+		aSeedPickArray[1].mItem = SEED_WINTERMELON;
 		aSeedPickArray[1].mWeight = 10;
 		aSeedPickArray[2].mItem = SEED_JALAPENO;
 		aSeedPickArray[2].mWeight = 12;
@@ -1581,7 +1581,7 @@ void Challenge::UpdateConveyorBelt()
 		aSeedPickCount = 6;
 		aSeedPickArray[0].mItem = SEED_FLOWERPOT;
 		aSeedPickArray[0].mWeight = 155;
-		aSeedPickArray[1].mItem = SEED_MELONPULT;
+		aSeedPickArray[1].mItem = SEED_WINTERMELON;
 		aSeedPickArray[1].mWeight = 5;
 		aSeedPickArray[2].mItem = SEED_CHOMPER;
 		aSeedPickArray[2].mWeight = 5;
@@ -1639,7 +1639,7 @@ void Challenge::UpdateConveyorBelt()
 
 		if (mApp->IsFinalBossLevel())
 		{
-			if (aSeedType == SEED_MELONPULT || aSeedType == SEED_KERNELPULT || aSeedType == SEED_CABBAGEPULT)
+			if (aSeedType == SEED_WINTERMELON || aSeedType == SEED_KERNELPULT || aSeedType == SEED_CABBAGEPULT)
 			{
 				int aEmptyPots = mBoard->CountEmptyPotsOrLilies(SEED_FLOWERPOT);
 				if (aEmptyPots <= 2)
