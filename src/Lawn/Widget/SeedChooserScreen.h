@@ -113,7 +113,6 @@ public:
 	bool         DisplayRepickWarningDialog(const char* theMessage);
 	bool                    FlyersAreComming();
 	bool                    FlyProtectionCurrentlyPlanted();
-	bool                    CheckSeedUpgrade(SeedType theSeedTypeTo, SeedType theSeedTypeFrom);
 	void                    OnStartButton();
 	void                    PickRandomSeeds();
 	virtual void            ButtonDepress(int theId);
