@@ -2406,7 +2406,7 @@ bool LawnApp::CanShowStore()
 	if (mPlayerInfo == nullptr)
 		return false;
 
-	return HasFinishedAdventure() || mPlayerInfo->mHasSeenUpsell || mPlayerInfo->mLevel >= 25;
+	return true;
 }
 
 bool LawnApp::CanShowZenGarden()
@@ -2417,7 +2417,7 @@ bool LawnApp::CanShowZenGarden()
 	if (IsTrialStageLocked())
 		return false;
 
-	return HasFinishedAdventure() || mPlayerInfo->mLevel >= 45;
+	return true;
 }
 
 bool LawnApp::CanSpawnYetis()

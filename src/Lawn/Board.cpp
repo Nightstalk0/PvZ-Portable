@@ -1381,7 +1381,7 @@ void Board::InitLevel()
 	}
 	else
 	{
-		mSunMoney = 50;
+		mSunMoney = 500;
 	}
 
 	memset(mRowPickingArray, 0, sizeof(mRowPickingArray));

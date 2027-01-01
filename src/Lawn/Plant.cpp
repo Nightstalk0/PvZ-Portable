@@ -47,7 +47,7 @@
 #include <format>
 
 constinit const PlantDefinition gPlantDefs[SeedType::NUM_SEED_TYPES] = {
-	{ .mSeedType = SeedType::SEED_PEASHOOTER,        .mPlantImage = nullptr, .mReanimationType = ReanimationType::REANIM_PEASHOOTER,    .mPacketIndex = 0,  .mSeedCost = 100, .mRefreshTime = 750,    .mSubClass = PlantSubClass::SUBCLASS_SHOOTER, .mLaunchRate = 150,  .mPlantName = "PEASHOOTER" },
+	{ .mSeedType = SeedType::SEED_PEASHOOTER,        .mPlantImage = nullptr, .mReanimationType = ReanimationType::REANIM_PEASHOOTER,    .mPacketIndex = 0,  .mSeedCost = 100, .mRefreshTime = 750,    .mSubClass = PlantSubClass::SUBCLASS_SHOOTER, .mLaunchRate = 130,  .mPlantName = "PEASHOOTER" },
 	{ .mSeedType = SeedType::SEED_SUNFLOWER,         .mPlantImage = nullptr, .mReanimationType = ReanimationType::REANIM_SUNFLOWER,     .mPacketIndex = 1,  .mSeedCost = 50,  .mRefreshTime = 750,    .mSubClass = PlantSubClass::SUBCLASS_NORMAL,  .mLaunchRate = 2500, .mPlantName = "SUNFLOWER" },
 	{ .mSeedType = SeedType::SEED_CHERRYBOMB,        .mPlantImage = nullptr, .mReanimationType = ReanimationType::REANIM_CHERRYBOMB,    .mPacketIndex = 3,  .mSeedCost = 150, .mRefreshTime = 5000,   .mSubClass = PlantSubClass::SUBCLASS_NORMAL,  .mLaunchRate = 0,    .mPlantName = "CHERRY_BOMB" },
 	{ .mSeedType = SeedType::SEED_WALLNUT,           .mPlantImage = nullptr, .mReanimationType = ReanimationType::REANIM_WALLNUT,       .mPacketIndex = 2,  .mSeedCost = 50,  .mRefreshTime = 3000,   .mSubClass = PlantSubClass::SUBCLASS_NORMAL,  .mLaunchRate = 0,    .mPlantName = "WALL_NUT" },
@@ -287,20 +287,20 @@ void Plant::PlantInitialize(int theGridX, int theGridY, SeedType theSeedType, Se
 		break;
 	}
 	case SeedType::SEED_WALLNUT:
-		mPlantHealth = 4000;
+		mPlantHealth = 8000;
 		mBlinkCountdown = 1000 + Sexy::Rand(1000);
 		break;
 	case SeedType::SEED_EXPLODE_O_NUT:
-		mPlantHealth = 4000;
+		mPlantHealth = 8000;
 		mBlinkCountdown = 1000 + Sexy::Rand(1000);
 		aBodyReanim->mColorOverride = Color(255, 64, 64);
 		break;
 	case SeedType::SEED_GIANT_WALLNUT:
-		mPlantHealth = 4000;
+		mPlantHealth = 8000;
 		mBlinkCountdown = 1000 + Sexy::Rand(1000);
 		break;
 	case SeedType::SEED_TALLNUT:
-		mPlantHealth = 8000;
+		mPlantHealth = 16000;
 		mHeight = 80;
 		mBlinkCountdown = 1000 + Sexy::Rand(1000);
 		break;
@@ -1057,7 +1057,7 @@ void Plant::UpdateProductionPlant()
 		}
 		else if (mSeedType == SeedType::SEED_MARIGOLD)
 		{
-			mBoard->AddCoin(mX, mY, (Sexy::Rand(100) < 10) ? CoinType::COIN_GOLD : CoinType::COIN_SILVER, CoinMotion::COIN_MOTION_COIN);
+			mBoard->AddCoin(mX, mY, Sexy::Rand(100) < 10 ? CoinType::COIN_DIAMOND : CoinType::COIN_GOLD, CoinMotion::COIN_MOTION_COIN);
 		}
 
 		if (mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_BIG_TIME)
@@ -1068,7 +1068,7 @@ void Plant::UpdateProductionPlant()
 			}
 			else if (mSeedType == SeedType::SEED_MARIGOLD)
 			{
-				mBoard->AddCoin(mX, mY, CoinType::COIN_SILVER, CoinMotion::COIN_MOTION_COIN);
+				mBoard->AddCoin(mX, mY, CoinType::COIN_GOLD, CoinMotion::COIN_MOTION_COIN);
 			}
 		}
 	}
@@ -2295,7 +2295,7 @@ void Plant::UpdateGoldMagnetShroom()
 		{
 			PlayIdleAnim(14.0f);
 			mState = PlantState::STATE_MAGNETSHROOM_CHARGING;
-			mStateCountdown = RandRangeInt(200, 300);
+			mStateCountdown = RandRangeInt(100, 150);
 		}
 	}
 	else if (!IsAGoldMagnetAboutToSuck() && Sexy::Rand(50) == 0 && FindGoldMagnetTarget())
@@ -4328,7 +4328,6 @@ void Plant::DoSpecial()
 		KillAllPlantsNearDoom();
 
 		mApp->AddPvzpParticle(aPosX, aPosY, static_cast<int>(RenderLayer::RENDER_LAYER_TOP), ParticleEffect::PARTICLE_DOOM);
-		mBoard->AddACrater(mPlantCol, mRow)->mGridItemCounter = 18000;
 		mBoard->ShakeBoard(3, -4);
 
 		Die();
@@ -5022,12 +5021,12 @@ int Plant::GetCost(SeedType theSeedType, SeedType theImitaterType)
 		if (theSeedType == SeedType::SEED_IMITATER && theImitaterType != SeedType::SEED_NONE)
 		{
 			const PlantDefinition& aPlantDef = GetPlantDefinition(theImitaterType);
-			return aPlantDef.mSeedCost;
+			return aPlantDef.mSeedCost >= 150 ? ((aPlantDef.mSeedCost + 25) / 50) * 25 : aPlantDef.mSeedCost;
 		}
 		else
 		{
 			const PlantDefinition& aPlantDef = GetPlantDefinition(theSeedType);
-			return aPlantDef.mSeedCost;
+			return aPlantDef.mSeedCost >= 150 ? ((aPlantDef.mSeedCost + 25) / 50) * 25 : aPlantDef.mSeedCost;
 		}
 	}
 	}
@@ -5067,12 +5066,12 @@ int Plant::GetRefreshTime(SeedType theSeedType, SeedType theImitaterType)
 	if (theSeedType == SeedType::SEED_IMITATER && theImitaterType != SeedType::SEED_NONE)
 	{
 		const PlantDefinition& aPlantDef = GetPlantDefinition(theImitaterType);
-		return aPlantDef.mRefreshTime;
+		return aPlantDef.mRefreshTime / 2;
 	}
 	else
 	{
 		const PlantDefinition& aPlantDef = GetPlantDefinition(theSeedType);
-		return aPlantDef.mRefreshTime;
+		return aPlantDef.mRefreshTime / 2;
 	}
 }
 

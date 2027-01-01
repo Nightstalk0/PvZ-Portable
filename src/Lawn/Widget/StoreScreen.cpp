@@ -198,7 +198,7 @@ bool StoreScreen::IsComingSoon(StoreItem theStoreItem)
 	else if (theStoreItem == STORE_ITEM_WHEEL_BARROW)
 		return !mApp->mPlayerInfo->mPurchases[STORE_ITEM_MUSHROOM_GARDEN] && !mApp->mPlayerInfo->mPurchases[STORE_ITEM_AQUARIUM_GARDEN];
 	else if (IsPottedPlant(theStoreItem))
-		return !mApp->HasFinishedAdventure();
+		return false;
 	else if (theStoreItem == STORE_ITEM_TREE_FOOD)
 		return !mApp->mPlayerInfo->mPurchases[STORE_ITEM_TREE_OF_WISDOM] || mApp->mPlayerInfo->mPurchases[STORE_ITEM_TREE_FOOD] < PURCHASE_COUNT_OFFSET;
 	return false;
@@ -222,62 +222,8 @@ bool StoreScreen::IsItemSoldOut(StoreItem theStoreItem)
 	else return aPlayer->mPurchases[theStoreItem];
 }
 
-bool StoreScreen::IsItemUnavailable(StoreItem theStoreItem)
+bool StoreScreen::IsItemUnavailable(StoreItem)
 {
-	if (mEasyBuyingCheat)
-		return false;
-
-	/*
-    if (mApp->HasFinishedAdventure())
-        return true;
-
-    bool aTrialStageLocked = mApp->IsTrialStageLocked();
-    int aCurrentLevel = mApp->mPlayerInfo->mLevel;
-    if (theStoreItem == STORE_ITEM_ROOF_CLEANER)
-    {
-        return aTrialStageLocked || aCurrentLevel < 42;
-    }
-    else if (theStoreItem == STORE_ITEM_PLANT_GLOOMSHROOM || theStoreItem == STORE_ITEM_PLANT_CATTAIL)
-    {
-        return aTrialStageLocked || aCurrentLevel < 35;
-    }
-    else if (theStoreItem == STORE_ITEM_PLANT_SPIKEROCK || theStoreItem == STORE_ITEM_PLANT_GOLD_MAGNET)
-    {
-        return aCurrentLevel < 41;
-    }
-
-    return
-        theStoreItem != STORE_ITEM_PLANT_WINTERMELON &&
-        theStoreItem != STORE_ITEM_PLANT_COBCANNON &&
-        theStoreItem != STORE_ITEM_PLANT_IMITATER &&
-        theStoreItem != STORE_ITEM_FIRSTAID;
-    */
-
-	if (theStoreItem == STORE_ITEM_ROOF_CLEANER)
-	{
-		return mApp->IsTrialStageLocked() || (!mApp->HasFinishedAdventure() && mApp->mPlayerInfo->GetLevel() < 42);
-	}
-	if (theStoreItem == STORE_ITEM_PLANT_GLOOMSHROOM)
-	{
-		return mApp->IsTrialStageLocked() || (!mApp->HasFinishedAdventure() && mApp->mPlayerInfo->GetLevel() < 35);
-	}
-	if (theStoreItem == STORE_ITEM_PLANT_CATTAIL)
-	{
-		return mApp->IsTrialStageLocked() || (!mApp->HasFinishedAdventure() && mApp->mPlayerInfo->GetLevel() < 35);
-	}
-	if (theStoreItem == STORE_ITEM_PLANT_SPIKEROCK)
-	{
-		return !mApp->HasFinishedAdventure() && mApp->mPlayerInfo->GetLevel() < 41;
-	}
-	if (theStoreItem == STORE_ITEM_PLANT_GOLD_MAGNET)
-	{
-		return !mApp->HasFinishedAdventure() && mApp->mPlayerInfo->GetLevel() < 41;
-	}
-	if (theStoreItem == STORE_ITEM_PLANT_WINTERMELON || theStoreItem == STORE_ITEM_PLANT_COBCANNON ||
-		theStoreItem == STORE_ITEM_PLANT_IMITATER || theStoreItem == STORE_ITEM_FIRSTAID)
-	{
-		return !mApp->HasFinishedAdventure();
-	}
 	return false;
 }
 
@@ -616,16 +562,13 @@ void StoreScreen::StorePreload()
 	Plant::PreloadPlantResources(SeedType::SEED_GARLIC);
 	Plant::PreloadPlantResources(SeedType::SEED_TWINSUNFLOWER);
 
-	if (mApp->HasFinishedAdventure())
-	{
-		Plant::PreloadPlantResources(SeedType::SEED_GLOOMSHROOM);
-		Plant::PreloadPlantResources(SeedType::SEED_CATTAIL);
-		Plant::PreloadPlantResources(SeedType::SEED_WINTERMELON);
-		Plant::PreloadPlantResources(SeedType::SEED_GOLD_MAGNET);
-		Plant::PreloadPlantResources(SeedType::SEED_SPIKEROCK);
-		Plant::PreloadPlantResources(SeedType::SEED_COBCANNON);
-		Plant::PreloadPlantResources(SeedType::SEED_IMITATER);
-	}
+	Plant::PreloadPlantResources(SeedType::SEED_GLOOMSHROOM);
+	Plant::PreloadPlantResources(SeedType::SEED_CATTAIL);
+	Plant::PreloadPlantResources(SeedType::SEED_WINTERMELON);
+	Plant::PreloadPlantResources(SeedType::SEED_GOLD_MAGNET);
+	Plant::PreloadPlantResources(SeedType::SEED_SPIKEROCK);
+	Plant::PreloadPlantResources(SeedType::SEED_COBCANNON);
+	Plant::PreloadPlantResources(SeedType::SEED_IMITATER);
 }
 
 bool StoreScreen::CanInteractWithButtons()
@@ -813,16 +756,9 @@ void StoreScreen::ButtonPress(int theId)
 
 bool StoreScreen::IsPageShown(StorePages thePage)
 {
-	// trial mode only shows the default page
+	// Trial mode only shows the default page.
 	if (mApp->IsTrialStageLocked()) return thePage == STORE_PAGE_SLOT_UPGRADES;
-	// finishing adventure unlocks all pages
-	if (mApp->HasFinishedAdventure()) return true;
-	// the plant upgrades page requires reaching adventure 5-2 (level 42)
-	if (thePage == STORE_PAGE_PLANT_UPGRADES) return mApp->mPlayerInfo->mLevel >= 42;
-	// the zen garden page requires reaching adventure 5-5 (level 45)
-	if (thePage == STORE_PAGE_ZEN1) return mApp->mPlayerInfo->mLevel >= 45;
-	// hide the Tree of Wisdom page until adventure is finished
-	return thePage != STORE_PAGE_ZEN2;
+	return true;
 }
 
 void StoreScreen::ButtonDepress(int theId)

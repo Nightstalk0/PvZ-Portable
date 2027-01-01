@@ -497,9 +497,9 @@ void GameSelector::SyncProfile(bool theShowLoading)
 	if (mApp->mPlayerInfo)
 		mLevel = mApp->mPlayerInfo->GetLevel();
 	mShowStartButton = true;
-	mMinigamesLocked = true;
-	mPuzzleLocked = true;
-	mSurvivalLocked = true;
+	mMinigamesLocked = false;
+	mPuzzleLocked = false;
+	mSurvivalLocked = false;
 	if (mApp->mPlayerInfo && !mApp->IsIceDemo())
 	{
 		if (mLevel >= 2)

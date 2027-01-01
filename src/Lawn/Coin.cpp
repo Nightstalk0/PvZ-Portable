@@ -745,6 +745,11 @@ void Coin::Update()
 	else if (!mIsBeingCollected)
 	{
 		UpdateFall();
+		if (mHitGround && mCoinAge >= 50 && (IsSun() || IsMoney()))
+		{
+			PlayCollectSound();
+			Collect();
+		}
 	}
 	else
 	{
@@ -1304,7 +1309,7 @@ int Coin::GetSunValue()
 
 int Coin::GetCoinValue(CoinType theCoinType)
 {
-	return theCoinType == CoinType::COIN_SILVER ? 1 : theCoinType == CoinType::COIN_GOLD ? 5 : theCoinType == CoinType::COIN_DIAMOND ? 100 : 0;
+	return theCoinType == CoinType::COIN_SILVER ? 2 : theCoinType == CoinType::COIN_GOLD ? 10 : theCoinType == CoinType::COIN_DIAMOND ? 200 : 0;
 }
 
 void Coin::PlayLaunchSound()
