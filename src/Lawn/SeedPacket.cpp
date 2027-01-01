@@ -680,6 +680,17 @@ void SeedPacket::Draw(Graphics* g)
 
 		DrawSeedPacket(g, mOffsetX, 0.0f, mPacketType, mImitaterType, aPercentDark, aGrayness, aDrawCost, true);
 	}
+
+	if (!mActive && mRefreshing && mRefreshTime > 0 && mSlotMachineCountDown == 0 && mApp->mGameScene == GameScenes::SCENE_PLAYING)
+	{
+		int aRemainingTicks = mRefreshTime - mRefreshCounter;
+		std::string aTimeText = std::format("{:.1f}", aRemainingTicks / 100.0f);
+		_Font* aTimerFont = Sexy::FONT_PICO129;
+		int aTextX = mOffsetX + mWidth / 2;
+		int aTextY = (mHeight + aTimerFont->GetAscent()) / 2;
+		PvzpDrawString(g, aTimeText, aTextX + 1, aTextY + 1, aTimerFont, Color::Black, DrawStringJustification::DS_ALIGN_CENTER);
+		PvzpDrawString(g, aTimeText, aTextX, aTextY, aTimerFont, Color::White, DrawStringJustification::DS_ALIGN_CENTER);
+	}
 }
 
 bool SeedPacket::CanPickUp()

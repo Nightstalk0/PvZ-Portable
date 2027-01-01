@@ -5104,7 +5104,9 @@ void Challenge::TreeOfWisdomFertilize()
 	aTreeFood->mGridItemState = GRIDITEM_STATE_ZEN_TOOL_FERTILIZER;
 
 	mApp->PlayFoley(FOLEY_FERTILIZER);
-	mApp->mPlayerInfo->mPurchases[STORE_ITEM_TREE_FOOD]--;
+	uint32_t& aTreeFoodCount = mApp->mPlayerInfo->mPurchases[STORE_ITEM_TREE_FOOD];
+	if (aTreeFoodCount > PURCHASE_COUNT_OFFSET + 1)
+		aTreeFoodCount--;
 	mChallengeState = STATECHALLENGE_NORMAL;
 	mBoard->ClearCursor();
 }

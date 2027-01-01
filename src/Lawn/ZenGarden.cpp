@@ -771,6 +771,11 @@ void ZenGarden::RemoveHappyEffect(Plant* thePlant)
 
 bool ZenGarden::WasPlantNeedFulfilledToday(PottedPlant* thePottedPlant)
 {
+	if (thePottedPlant->mPlantAge == PottedPlantAge::PLANTAGE_FULL)
+	{
+		return true;
+	}
+
 	int64_t aNow = static_cast<int64_t>(mNowTime);
 	if (aNow - thePottedPlant->mLastNeedFulfilledTime < 3600)
 	{
@@ -931,7 +936,9 @@ void ZenGarden::MouseDownWithFeedingTool(int x, int y, CursorType theCursorType)
 			WakeStinky();
 			mApp->AddPvzpParticle(aStinky->mPosX + 40.0f, aStinky->mPosY + 40.0f, aStinky->mRenderOrder + 1, ParticleEffect::PARTICLE_PRESENT_PICKUP);
 			mApp->mPlayerInfo->mLastStinkyChocolateTime = static_cast<uint32_t>(mNowTime);
-			mApp->mPlayerInfo->mPurchases[StoreItem::STORE_ITEM_CHOCOLATE]--;
+			uint32_t& aChocolateCount = mApp->mPlayerInfo->mPurchases[StoreItem::STORE_ITEM_CHOCOLATE];
+			if (aChocolateCount > PURCHASE_COUNT_OFFSET + 1)
+				aChocolateCount--;
 
 			mApp->PlayFoley(FoleyType::FOLEY_WAKEUP);
 			mApp->PlaySample(SOUND_MINDCONTROLLED);
@@ -939,7 +946,9 @@ void ZenGarden::MouseDownWithFeedingTool(int x, int y, CursorType theCursorType)
 
 		if (aPlantToFeed)
 		{
-			mApp->mPlayerInfo->mPurchases[StoreItem::STORE_ITEM_CHOCOLATE]--;
+			uint32_t& aChocolateCount = mApp->mPlayerInfo->mPurchases[StoreItem::STORE_ITEM_CHOCOLATE];
+			if (aChocolateCount > PURCHASE_COUNT_OFFSET + 1)
+				aChocolateCount--;
 			FeedChocolateToPlant(aPlantToFeed);
 			mApp->PlayFoley(FoleyType::FOLEY_WAKEUP);
 		}
@@ -985,7 +994,9 @@ void ZenGarden::MouseDownWithFeedingTool(int x, int y, CursorType theCursorType)
 			mApp->PlayFoley(FoleyType::FOLEY_FERTILIZER);
 
 			PVZP_ASSERT(mApp->mPlayerInfo->mPurchases[StoreItem::STORE_ITEM_FERTILIZER] > PURCHASE_COUNT_OFFSET);
-			mApp->mPlayerInfo->mPurchases[StoreItem::STORE_ITEM_FERTILIZER]--;
+			uint32_t& aFertilizerCount = mApp->mPlayerInfo->mPurchases[StoreItem::STORE_ITEM_FERTILIZER];
+			if (aFertilizerCount > PURCHASE_COUNT_OFFSET + 1)
+				aFertilizerCount--;
 		}
 		else if (theCursorType == CursorType::CURSOR_TYPE_BUG_SPRAY)
 		{
@@ -996,7 +1007,9 @@ void ZenGarden::MouseDownWithFeedingTool(int x, int y, CursorType theCursorType)
 			mApp->PlayFoley(FoleyType::FOLEY_BUGSPRAY);
 
 			PVZP_ASSERT(mApp->mPlayerInfo->mPurchases[StoreItem::STORE_ITEM_BUG_SPRAY] > PURCHASE_COUNT_OFFSET);
-			mApp->mPlayerInfo->mPurchases[StoreItem::STORE_ITEM_BUG_SPRAY]--;
+			uint32_t& aBugSprayCount = mApp->mPlayerInfo->mPurchases[StoreItem::STORE_ITEM_BUG_SPRAY];
+			if (aBugSprayCount > PURCHASE_COUNT_OFFSET + 1)
+				aBugSprayCount--;
 		}
 		else if (theCursorType == CursorType::CURSOR_TYPE_PHONOGRAPH)
 		{

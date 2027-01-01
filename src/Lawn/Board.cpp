@@ -3516,63 +3516,6 @@ void Board::UpdateToolTip(const HitResult* theHitResult)
 	{
 		mToolTip->SetWarningText("[NOT_ENOUGH_SUN]");
 	}
-	else if (aUseSeedType == SeedType::SEED_GATLINGPEA)
-	{
-		if (!PlantingRequirementsMet(aUseSeedType))
-		{
-			mToolTip->SetWarningText("[REQUIRES_REPEATER]");
-		}
-	}
-	else if (aUseSeedType == SeedType::SEED_WINTERMELON)
-	{
-		if (!PlantingRequirementsMet(aUseSeedType))
-		{
-			mToolTip->SetWarningText("[REQUIRES_MELONPULT]");
-		}
-	}
-	else if (aUseSeedType == SeedType::SEED_TWINSUNFLOWER)
-	{
-		if (!PlantingRequirementsMet(aUseSeedType))
-		{
-			mToolTip->SetWarningText("[REQUIRES_SUNFLOWER]");
-		}
-	}
-	else if (aUseSeedType == SeedType::SEED_SPIKEROCK)
-	{
-		if (!PlantingRequirementsMet(aUseSeedType))
-		{
-			mToolTip->SetWarningText("[REQUIRES_SPIKEWEED]");
-		}
-	}
-	else if (aUseSeedType == SeedType::SEED_COBCANNON)
-	{
-		if (!PlantingRequirementsMet(aUseSeedType))
-		{
-			mToolTip->SetWarningText("[REQUIRES_KERNELPULTS]");
-		}
-	}
-	else if (aUseSeedType == SeedType::SEED_GOLD_MAGNET)
-	{
-		if (!PlantingRequirementsMet(aUseSeedType))
-		{
-			mToolTip->SetWarningText("[REQUIRES_MAGNETSHROOM]");
-		}
-	}
-	else if (aUseSeedType == SeedType::SEED_GLOOMSHROOM)
-	{
-		if (!PlantingRequirementsMet(aUseSeedType))
-		{
-			mToolTip->SetWarningText("[REQUIRES_FUMESHROOM]");
-		}
-	}
-	else if (aUseSeedType == SeedType::SEED_CATTAIL)
-	{
-		if (!PlantingRequirementsMet(aUseSeedType))
-		{
-			mToolTip->SetWarningText("[REQUIRES_LILY_PAD]");
-		}
-	}
-
 	mToolTip->mX = (SEED_PACKET_WIDTH - mToolTip->mWidth) / 2 + mSeedBank->mX + aSeedPacket->mOffsetX + aSeedPacket->mX;
 	mToolTip->mY = mSeedBank->mY + aSeedPacket->mY + 70;
 	mToolTip->mVisible = true;
@@ -5349,9 +5292,13 @@ void Board::UpdateZombieSpawning()
 		return;
 	}
 
-	if (mZombieCountDown > 200 && mZombieCountDownStart - mZombieCountDown > 400 && TotalZombiesHealthInWave(mCurrentWave - 1) <= mZombieHealthToNextWave)
+	if (mCurrentWave > 0 && mZombieCountDown > 200 && mZombieCountDownStart - mZombieCountDown > 400)
 	{
-		mZombieCountDown = 200;
+		int aRemainingZombieHealth = TotalZombiesHealthInWave(mCurrentWave - 1);
+		if (aRemainingZombieHealth <= mZombieHealthToNextWave)
+		{
+			mZombieCountDown = aRemainingZombieHealth == 0 ? 90 : 200;
+		}
 	}
 	if (mZombieCountDown == 5)
 	{
