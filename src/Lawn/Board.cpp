@@ -2908,16 +2908,7 @@ PlantingReason Board::CanPlantAt(int theGridX, int theGridY, SeedType theSeedTyp
 		return PlantingReason::PLANTING_NOT_HERE;
 	}
 
-	// the easy planting cheat skips the upgrade requirement
-	if (!mApp->mEasyPlantingCheat && Plant::IsUpgrade(theSeedType))
-	{
-		return PlantingReason::PLANTING_NEEDS_UPGRADE;
-	}
-	if (theSeedType == SeedType::SEED_COBCANNON && !IsValidCobCannonSpot(theGridX, theGridY))
-	{
-		return PlantingReason::PLANTING_NEEDS_UPGRADE;
-	}
-	else if (theSeedType == SeedType::SEED_CATTAIL && aGridSquare != GridSquareType::GRIDSQUARE_POOL)
+	if (theSeedType == SeedType::SEED_CATTAIL && aGridSquare != GridSquareType::GRIDSQUARE_POOL)
 	{
 		return PlantingReason::PLANTING_NOT_HERE;
 	}
@@ -3838,7 +3829,7 @@ void Board::MouseDownWithPlant(int x, int y, int theClickCount)
 	if (aPlantingSeedType == SeedType::SEED_COBCANNON)
 	{
 		Plant* aRightPlant = GetTopPlantAt(aGridX + 1, aGridY, PlantPriority::TOPPLANT_ONLY_NORMAL_POSITION);
-		if (aRightPlant)
+		if (aNormalPlant && aNormalPlant->mSeedType == SeedType::SEED_KERNELPULT && aRightPlant && aRightPlant->mSeedType == SeedType::SEED_KERNELPULT)
 		{
 			aRightPlant->Die();
 		}
