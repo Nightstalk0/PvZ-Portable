@@ -635,12 +635,6 @@ void SeedPacket::Draw(Graphics* g)
 	}
 	else
 	{
-		SeedType aUseSeedType = mPacketType;
-		if (mPacketType == SeedType::SEED_IMITATER && mImitaterType != SeedType::SEED_NONE)
-		{
-			aUseSeedType = mImitaterType;
-		}
-
 		bool aDrawCost = true;
 		if (mBoard->HasConveyorBeltSeedBank() || mApp->IsSlotMachineLevel())
 		{
@@ -679,7 +673,7 @@ void SeedPacket::Draw(Graphics* g)
 		{
 			aPercentDark = 0.0f;
 		}
-		else if ((!mBoard->CanTakeSunMoney(aCost) && aDrawCost) || aPercentDark > 1.0f || !mBoard->PlantingRequirementsMet(aUseSeedType))
+		else if ((!mBoard->CanTakeSunMoney(aCost) && aDrawCost) || aPercentDark > 1.0f)
 		{
 			aGrayness = 128;
 		}
@@ -693,12 +687,6 @@ bool SeedPacket::CanPickUp()
 	if (mBoard->mPaused || mApp->mGameScene != GameScenes::SCENE_PLAYING || mPacketType == SeedType::SEED_NONE)
 	{
 		return false;
-	}
-
-	SeedType aUseSeedType = mPacketType;
-	if (mPacketType == SeedType::SEED_IMITATER && mImitaterType != SeedType::SEED_NONE)
-	{
-		aUseSeedType = mImitaterType;
 	}
 
 	if (mApp->IsSlotMachineLevel())
@@ -715,11 +703,6 @@ bool SeedPacket::CanPickUp()
 
 		int aCost = mBoard->GetCurrentPlantCost(mPacketType, mImitaterType);
 		if (!mBoard->CanTakeSunMoney(aCost) && !mBoard->HasConveyorBeltSeedBank())
-		{
-			return false;
-		}
-
-		if (!mBoard->PlantingRequirementsMet(aUseSeedType))
 		{
 			return false;
 		}
@@ -745,12 +728,6 @@ void SeedPacket::MouseDown([[maybe_unused]] int x, [[maybe_unused]] int y, [[may
 		return;
 	}
 
-	SeedType aUseSeedType = mPacketType;
-	if (mPacketType == SeedType::SEED_IMITATER && mImitaterType != SeedType::SEED_NONE)
-	{
-		aUseSeedType = mImitaterType;
-	}
-
 	if (!mApp->mEasyPlantingCheat)
 	{
 		if (!mActive)
@@ -772,43 +749,6 @@ void SeedPacket::MouseDown([[maybe_unused]] int x, [[maybe_unused]] int y, [[may
 			{
 				mBoard->DisplayAdvice("[ADVICE_CANT_AFFORD_PLANT]", MessageStyle::MESSAGE_STYLE_TUTORIAL_LEVEL1, AdviceType::ADVICE_CANT_AFFORD_PLANT);
 			}
-			return;
-		}
-
-		if (!mBoard->PlantingRequirementsMet(aUseSeedType))
-		{
-			mApp->PlaySample(SOUND_BUZZER);
-			switch (aUseSeedType)
-			{
-			case SeedType::SEED_GATLINGPEA:
-				mBoard->DisplayAdvice("[ADVICE_PLANT_NEEDS_REPEATER]", MessageStyle::MESSAGE_STYLE_HINT_LONG, AdviceType::ADVICE_PLANT_NEEDS_REPEATER);
-				break;
-			case SeedType::SEED_WINTERMELON:
-				mBoard->DisplayAdvice("[ADVICE_PLANT_NEEDS_MELONPULT]", MessageStyle::MESSAGE_STYLE_HINT_LONG, AdviceType::ADVICE_PLANT_NEEDS_MELONPULT);
-				break;
-			case SeedType::SEED_TWINSUNFLOWER:
-				mBoard->DisplayAdvice("[ADVICE_PLANT_NEEDS_SUNFLOWER]", MessageStyle::MESSAGE_STYLE_HINT_LONG, AdviceType::ADVICE_PLANT_NEEDS_SUNFLOWER);
-				break;
-			case SeedType::SEED_SPIKEROCK:
-				mBoard->DisplayAdvice("[ADVICE_PLANT_NEEDS_SPIKEWEED]", MessageStyle::MESSAGE_STYLE_HINT_LONG, AdviceType::ADVICE_PLANT_NEEDS_SPIKEWEED);
-				break;
-			case SeedType::SEED_COBCANNON:
-				mBoard->DisplayAdvice("[ADVICE_PLANT_NEEDS_KERNELPULT]", MessageStyle::MESSAGE_STYLE_HINT_LONG, AdviceType::ADVICE_PLANT_NEEDS_KERNELPULT);
-				break;
-			case SeedType::SEED_GOLD_MAGNET:
-				mBoard->DisplayAdvice("[ADVICE_PLANT_NEEDS_MAGNETSHROOM]", MessageStyle::MESSAGE_STYLE_HINT_LONG, AdviceType::ADVICE_PLANT_NEEDS_MAGNETSHROOM);
-				break;
-			case SeedType::SEED_GLOOMSHROOM:
-				mBoard->DisplayAdvice("[ADVICE_PLANT_NEEDS_FUMESHROOM]", MessageStyle::MESSAGE_STYLE_HINT_LONG, AdviceType::ADVICE_PLANT_NEEDS_FUMESHROOM);
-				break;
-			case SeedType::SEED_CATTAIL:
-				mBoard->DisplayAdvice("[ADVICE_PLANT_NEEDS_LILYPAD]", MessageStyle::MESSAGE_STYLE_HINT_LONG, AdviceType::ADVICE_PLANT_NEEDS_LILYPAD);
-				break;
-			default:
-				PVZP_ASSERT(false);
-				break;
-			}
-
 			return;
 		}
 	}
